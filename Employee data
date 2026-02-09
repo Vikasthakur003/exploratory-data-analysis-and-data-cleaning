@@ -1,0 +1,36 @@
+## Employee data cleaning for machine learning model 
+import pandas as pd
+import numpy as np 
+
+df = pd.read_csv("uncleaned_data.csv")
+df.info()
+df.isnull().sum()
+df.head()
+
+df["Age"].values
+df["Age"].dtype
+
+#convert object to numeric multiple columns..
+cols = ["Age","Salary"]
+df[cols] = df[cols].apply(pd.to_numeric,errors = "coerce")
+df["Join_Date"] = pd.to_datetime(df["Join_Date"],errors = "coerce")
+
+#Remove age outliers..
+
+df["Age"] = df["Age"].where(df["Age"] <=80,70)
+df["Age"].values
+
+#Gender column fill null values
+df["Gender"].values
+df["Gender"] = df["Gender"].replace({"male":"Male","M":"Male","FEMALE":"Female"})
+df["Gender"] = df["Gender"].replace({np.nan:"Male"})
+
+#handle salary missing values to mean/median and detect the outliers 
+df["Salary"] = abs(df["Salary"])
+df["Salary"] = df["Salary"].where(df["Salary"] <=999999990,500000)
+
+##Handle missing values in city column and fill with unknown 
+df["City"] = df["City"].replace(np.nan,"Unknown")
+
+# Save cleaned data in system 
+df.to_csv("cleaned_data_employee.csv",index = False)
