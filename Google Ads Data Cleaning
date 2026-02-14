@@ -1,0 +1,109 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("GoogleAds_DataAnalytics_Sales_Uncleaned.csv")
+df
+df.info()
+
+
+df.info()
+#see data aggregate
+df.describe()
+
+df.isnull().sum()
+#Handle clicks column
+df["Clicks"].fillna(df['Clicks'].mean(),inplace=True)
+
+df['Clicks']
+#Handle impression misssing value
+df['Impressions'].fillna(df['Impressions'].mean(),inplace=True)
+df
+
+df['Impressions'].isnull().sum()
+#Handle cost columns missing value
+df['Cost'].unique
+
+#first we remove the $ sign from cost column 
+df['Cost'] = df['Cost'].replace('[$,]','',regex=True)
+# df['Cost'] = pd.to_numeric('Cost',errors='coerce')
+
+df.info()
+
+#convert object to numeric 
+df['Cost'] = pd.to_numeric(df['Cost'],errors="coerce")
+
+df['Cost'].dtype
+
+df.info()
+#fill nnll values with mean of cost
+df['Cost'].fillna(df['Cost'].mean(),inplace=True)
+
+#Handle leads column missing value
+df['Leads'].isnull().sum()
+
+df['Leads'].dtype
+#fill leads null values with mean of leads data
+df['Leads'].fillna(df['Leads'].mean(),inplace = True)
+
+#Handle conversion missing values
+df['Conversions'].isnull().sum()
+
+#replace null values to mean 
+df['Conversions'].fillna(df['Conversions'].mean(),inplace=True)
+df
+#Handle missing valuess with median 
+df["Conversion Rate"].fillna(df["Conversion Rate"].median(),inplace= True)
+df
+
+df["Conversion Rate"].isnull().sum()
+# first we remove $ sign from sale amount data 
+df["Sale_Amount"] = df["Sale_Amount"].replace("[$,]","",regex=True)
+df
+
+df["Sale_Amount"].isnull().sum()
+
+df["Sale_Amount"] = pd.to_numeric(df["Sale_Amount"],errors = "coerce")
+
+df["Sale_Amount"].dtype
+
+df["Sale_Amount"].fillna(df["Sale_Amount"].mean(),inplace=True)
+
+#Handle ad_date column 
+df["Ad_Date"].isnull().sum()
+
+
+#first we convert object to datetime
+
+df["Ad_Date"] = pd.to_datetime(df["Ad_Date"],errors = "coerce") 
+# we fill null values with 
+
+df.drop(columns = ["Ad_Date"],inplace = True)
+
+# we write the location in same format 
+
+df['Location'].isnull().sum()
+
+df['Location'].dtype
+
+df.info()
+
+df['Location'].unique()
+
+df['Location'] = df['Location'].replace({"hyderabad":"HYDERABAD",
+                        "Hyderbad":"HYDERABAD",
+                        "hydrebad":"HYDERABAD"})
+
+df['Location'].values
+# we handle device colums and write in same format all value
+df['Device'].isnull().sum()
+
+df['Device'].values
+
+df['Device'] = df['Device'].replace({"desktop":"Desktop",
+                                     "mobile":"Mobile",
+                                     "tablet":"Tables"})
+                                     
+
+# save data 
+df.to_csv("Google_ads_cleaned")
+
